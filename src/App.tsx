@@ -74,7 +74,6 @@ export default function App() {
         <img className="hero-image" src={sitePath('/images/amago-iced.png')} alt={language === 'en' ? 'Iced coffee and matcha at Âmago Café' : 'Café e matcha gelados no Âmago Café'} fetchPriority="high" />
         <div className="hero-shade" />
         <div className="hero-content">
-          <p className="hero-location"><span />{t.location}</p>
           <h1 id="hero-title">{t.headline[0]}<br />{t.headline[1]}</h1>
           <p className="hero-description">{t.heroText}</p>
           <a className="button button-gold" href="#menu">{t.explore}</a>
