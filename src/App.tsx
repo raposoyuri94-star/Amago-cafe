@@ -75,7 +75,6 @@ export default function App() {
         <div className="hero-shade" />
         <div className="hero-content">
           <h1 id="hero-title">{t.headline[0]}<br />{t.headline[1]}</h1>
-          <p className="hero-description">{t.heroText}</p>
           <a className="button button-gold" href="#menu">{t.explore}</a>
         </div>
         <div className="hero-bottom"><span>{t.heroCaption}</span><a href="#essence">{t.scroll}</a></div>
