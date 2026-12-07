@@ -70,9 +70,8 @@ export default function App() {
 
     <main id="main">
       {isTerms ? <Terms language={language} /> : isGallery ? <div className="gallery-page"><Gallery language={language} page /></div> : <>
-      <section className="hero" aria-labelledby="hero-title">
+      <section className="hero hero--split" aria-labelledby="hero-title">
         <img className="hero-image" src={sitePath('/images/amago-espresso.png')} alt={language === 'en' ? 'An Âmago cup beneath the espresso machine' : 'Uma chávena do Âmago na máquina de espresso'} fetchPriority="high" />
-        <div className="hero-shade" />
         <div className="hero-content">
           <p className="hero-location"><span />{t.location}</p>
           <h1 id="hero-title">{t.headline[0]}<br />{t.headline[1]}</h1>
