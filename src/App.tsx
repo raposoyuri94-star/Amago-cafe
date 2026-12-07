@@ -3,7 +3,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Instagram, MapPin, Menu, Plus, X } from 'lucide-react';
 import { copy, instagramUrl, mapsUrl, type Language } from './content';
 import { RealMenu, Gallery } from './MenuGallery';
-import { MobileNav } from './MobileNav';
 import { Terms } from './Terms';
 
 function Sun({ className = '' }: { className?: string }) {
@@ -105,6 +104,5 @@ export default function App() {
 
     <footer className="site-footer section-shell"><div className="footer-main"><a href="#top" className="brand"><Wordmark /></a><p>{t.footer}</p><div className="footer-links"><a href={instagramUrl} target="_blank" rel="noreferrer" aria-label="Instagram @amago.cafe"><Instagram size={22} /></a><a href={mapsUrl} target="_blank" rel="noreferrer" aria-label={t.directions}><MapPin size={22} /></a><a href="#top" className="text-link" aria-label={t.backTop}>{t.backTop}</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Âmago Café</span><span><a className="agency-credit" href="https://raposoyuri94-star.github.io/nexzo-agency-website/" target="_blank" rel="noopener noreferrer">{t.rights}</a></span><span>Maputo, Moçambique</span></div><div className="footer-legal"><a href={sitePath('/termos.html')} aria-current={isTerms ? 'page' : undefined}>{language === 'pt' ? 'Termos e Condições' : 'Terms & Conditions'}</a></div></footer>
 
-    <MobileNav language={language} isGallery={isGallery} isTerms={isTerms} onNavigate={() => setMobileOpen(false)} />
   </>;
 }

@@ -40,7 +40,8 @@ test('terms open from the footer, keep their URL, translate, and link back to th
   await expect(page.getByRole('article')).toContainText('Não permite fazer encomendas, pagamentos ou reservas online.');
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   if (testInfo.project.name === 'mobile') {
-    await page.getByRole('navigation', { name: 'Navegação móvel', exact: true }).getByRole('link', { name: 'Menu', exact: true }).click();
+    await page.getByRole('button', { name: 'Abrir navegação' }).click();
+    await page.getByRole('navigation', { name: 'Navegação principal', exact: true }).getByRole('link', { name: 'O menu', exact: true }).click();
   } else {
     await page.getByRole('navigation', { name: 'Navegação principal', exact: true }).getByRole('link', { name: 'O menu', exact: true }).click();
   }
@@ -131,26 +132,9 @@ test('navigation works on mobile; tabs support arrow keys on desktop', async ({ 
   }
 });
 
-test('mobile bottom tabs navigate both pages while keeping the hamburger', async ({ page }, testInfo) => {
-  const bar = page.getByRole('navigation', { name: 'Mobile navigation', exact: true });
-  if (testInfo.project.name === 'desktop') {
-    await expect(bar).toBeHidden();
-    return;
-  }
-  await expect(bar).toBeVisible();
-  await expect(bar.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'location');
-  await page.getByRole('button', { name: 'Open navigation' }).click();
-  await bar.getByRole('link', { name: 'Menu', exact: true }).click();
-  await expect(page.getByRole('button', { name: 'Open navigation' })).toHaveAttribute('aria-expanded', 'false');
-  await expect(page).toHaveURL(/#menu$/);
-  await expect(bar.getByRole('link', { name: 'Menu', exact: true })).toHaveAttribute('aria-current', 'location');
-  await bar.getByRole('link', { name: 'Gallery', exact: true }).click();
-  await expect(page).toHaveURL(/\/galeria\.html$/);
-  await expect(bar.getByRole('link', { name: 'Gallery', exact: true })).toHaveAttribute('aria-current', 'page');
-  await expect(page.getByRole('button', { name: 'Open navigation' })).toBeVisible();
-  await bar.getByRole('link', { name: 'Visit', exact: true }).click();
-  await expect(page).toHaveURL(/\/#visit$/);
-  await expect(bar.getByRole('link', { name: 'Visit', exact: true })).toHaveAttribute('aria-current', 'location');
-  await bar.getByRole('link', { name: 'Home', exact: true }).click();
-  await expect(bar.getByRole('link', { name: 'Home', exact: true })).toHaveAttribute('aria-current', 'location');
+test('bottom navigation is removed and header navigation remains available', async ({ page }, testInfo) => {
+  await expect(page.locator('.mobile-bottom-nav')).toHaveCount(0);
+  if (testInfo.project.name === 'mobile') await page.getByRole('button', { name: 'Open navigation' }).click();
+  await page.getByRole('navigation', { name: 'Main navigation', exact: true }).getByRole('link', { name: 'Find us' }).click();
+  await expect(page).toHaveURL(/#visit$/);
 });
