@@ -115,6 +115,7 @@ p{line-height:1.75}
 .button-dark{background:var(--ink);color:var(--paper)}
 .hero-bottom{position:absolute;bottom:31px;left:7%;right:4%;display:flex;align-items:center;justify-content:space-between;color:#eeeade;font-size:11px}
 .hero-bottom a{display:flex;align-items:center;gap:16px}
+.hero-content>.button{margin-top:28px}
 .hero-seal{position:absolute;right:5.5%;top:14%;display:grid;justify-items:center;color:#f0e4c1;transform:rotate(11deg);text-align:center;font-size:11px;line-height:1.5}
 .hero-seal svg{width:58px;margin-bottom:8px}
 .hero-seal>span>span{font-size:8px;opacity:.8}
